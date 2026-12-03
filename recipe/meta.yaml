@@ -56,8 +56,7 @@ outputs:
 
   - name: finufft
     version: {{ version }}
-    script: build_finufft.sh  # [not win]
-    script: build_finufft.bat  # [win]
+    script: {{ "build_finufft.bat" if win else "build_finufft.sh" }}
     build:
       # Prefer the highest microarch level the machine supports
       number: {{ build + 100 * (microarch_level | default(1) | int - 1) }}
