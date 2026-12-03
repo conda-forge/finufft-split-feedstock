@@ -1,6 +1,6 @@
 {% set name = "finufft" %}
-{% set version = "2.5.1" %}
-{% set build = 4 %}
+{% set version = "2.6.0" %}
+{% set build = 0 %}
 
 package:
   name: finufft-split
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://github.com/flatironinstitute/finufft/archive/v{{ version }}.tar.gz
-  sha256: 809aa60ea4bf11a9976642d30d6bd2634da0083bdebd580d64705bc4aecfcd0e
+  sha256: 1d6ec15f55c68f2d15c9ff2e1c01cbc340ab310e7ffbbfb9dffde728886f5200
 
 build:
   number: {{ build }}
@@ -56,8 +56,7 @@ outputs:
 
   - name: finufft
     version: {{ version }}
-    script: build_finufft.sh  # [not win]
-    script: build_finufft.bat  # [win]
+    script: {{ "build_finufft.bat" if win else "build_finufft.sh" }}
     build:
       # Prefer the highest microarch level the machine supports
       number: {{ build + 100 * (microarch_level | default(1) | int - 1) }}
@@ -87,7 +86,7 @@ outputs:
         - libgomp  # [linux]
       run:
         - python
-        - numpy
+        - numpy >=1.21.3
         - packaging
     test:
       imports:
