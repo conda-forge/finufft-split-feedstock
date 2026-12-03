@@ -87,7 +87,7 @@ outputs:
         - libgomp  # [linux]
       run:
         - python
-        - numpy
+        - numpy >=1.21.3
         - packaging
     test:
       imports:
